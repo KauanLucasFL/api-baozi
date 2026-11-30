@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="980" viewBox="0 0 820 980">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #1b2a4a; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #5a6a85; }
+      .system-box { fill: #f9fbfe; stroke: #1b2a4a; stroke-width: 2.2; rx: 6; }
+      .system-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1b2a4a; }
+      .group-box { fill: #ffffff; stroke: #c5d4e8; stroke-width: 1.2; stroke-dasharray: 5,4; rx: 8; }
+      .group-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #2b547e; letter-spacing: 0.6px; }
+      .usecase { fill: #eef4fc; stroke: #2b547e; stroke-width: 1.8; }
+      .usecase-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #1b2a4a; text-anchor: middle; dominant-baseline: middle; }
+      .actor-stroke { fill: none; stroke: #1b2a4a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .actor-head { fill: #eef4fc; stroke: #1b2a4a; stroke-width: 2.4; }
+      .actor-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1b2a4a; text-anchor: middle; }
+      .assoc-line { fill: none; stroke: #3a506b; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="820" height="980"/>
+
+  <!-- Header -->
+  <text class="title" x="410" y="34" text-anchor="middle">Diagrama de Caso de Uso UML — API REST Baozi Store</text>
+  <text class="subtitle" x="410" y="54" text-anchor="middle">Notação UML Padrão • Operações CRUD de Cliente, Produto e Pedido</text>
+
+  <!-- System Boundary -->
+  <rect class="system-box" x="265" y="72" width="520" height="882"/>
+  <text class="system-title" x="525" y="100" text-anchor="middle">API REST – Baozi Store</text>
+
+  <!-- Visual Groupings inside System Boundary -->
+  <rect class="group-box" x="295" y="116" width="460" height="260"/>
+  <text class="group-label" x="738" y="135" text-anchor="end">CLIENTES (/clientes)</text>
+
+  <rect class="group-box" x="295" y="392" width="460" height="260"/>
+  <text class="group-label" x="738" y="411" text-anchor="end">PRODUTOS (/produtos)</text>
+
+  <rect class="group-box" x="295" y="668" width="460" height="260"/>
+  <text class="group-label" x="738" y="687" text-anchor="end">PEDIDOS (/pedidos)</text>
+
+  <!-- Actor: Usuário da API -->
+  <g id="actor-usuario">
+    <circle class="actor-head" cx="110" cy="458" r="20"/>
+    <line class="actor-stroke" x1="110" y1="478" x2="110" y2="536"/>
+    <line class="actor-stroke" x1="76" y1="500" x2="144" y2="500"/>
+    <line class="actor-stroke" x1="110" y1="536" x2="82" y2="576"/>
+    <line class="actor-stroke" x1="110" y1="536" x2="138" y2="576"/>
+    <text class="actor-label" x="110" y="602">Usuário da API</text>
+  </g>
+
+  <!-- Association Lines (no overlaps!) -->
+  <!-- Clientes -->
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="164"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="210"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="256"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="302"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="348"/>
+
+  <!-- Produtos -->
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="440"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="486"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="532"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="578"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="624"/>
+
+  <!-- Pedidos -->
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="716"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="762"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="808"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="854"/>
+  <line class="assoc-line" x1="150" y1="500" x2="365" y2="900"/>
+
+  <!-- Use Cases: CLIENTES -->
+  <g>
+    <ellipse class="usecase" cx="535" cy="164" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="164">Cadastrar Cliente</text>
+
+    <ellipse class="usecase" cx="535" cy="210" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="210">Listar Clientes</text>
+
+    <ellipse class="usecase" cx="535" cy="256" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="256">Consultar Cliente por ID</text>
+
+    <ellipse class="usecase" cx="535" cy="302" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="302">Atualizar Cliente</text>
+
+    <ellipse class="usecase" cx="535" cy="348" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="348">Apagar Cliente</text>
+  </g>
+
+  <!-- Use Cases: PRODUTOS -->
+  <g>
+    <ellipse class="usecase" cx="535" cy="440" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="440">Cadastrar Produto</text>
+
+    <ellipse class="usecase" cx="535" cy="486" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="486">Listar Produtos</text>
+
+    <ellipse class="usecase" cx="535" cy="532" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="532">Consultar Produto por ID</text>
+
+    <ellipse class="usecase" cx="535" cy="578" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="578">Atualizar Produto</text>
+
+    <ellipse class="usecase" cx="535" cy="624" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="624">Apagar Produto</text>
+  </g>
+
+  <!-- Use Cases: PEDIDOS -->
+  <g>
+    <ellipse class="usecase" cx="535" cy="716" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="716">Registrar Pedido</text>
+
+    <ellipse class="usecase" cx="535" cy="762" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="762">Listar Pedidos</text>
+
+    <ellipse class="usecase" cx="535" cy="808" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="808">Consultar Pedido por ID</text>
+
+    <ellipse class="usecase" cx="535" cy="854" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="854">Atualizar Pedido</text>
+
+    <ellipse class="usecase" cx="535" cy="900" rx="170" ry="18"/>
+    <text class="usecase-text" x="535" y="900">Apagar Pedido</text>
+  </g>
+</svg>

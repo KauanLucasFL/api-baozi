@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabalho Back-End - API REST Baozi Store - Kauan5200687</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1f2937;
+      line-height: 1.5;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+      background: #ffffff;
+    }
+    .header {
+      border-bottom: 4px solid #d4a017;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .header-left h1 {
+      margin: 0;
+      font-size: 21px;
+      color: #1b2a4a;
+    }
+    .header-left p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 12.5px;
+      color: #374151;
+    }
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #d8e2ef;
+      border-left: 4px solid #1b2a4a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .meta-box p { margin: 3px 0; }
+    h2 {
+      color: #1b2a4a;
+      font-size: 16.5px;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #2b547e;
+      font-size: 13.5px;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    .story-box {
+      background: #fffdf5;
+      border: 1px solid #eed99c;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 8px 0 14px;
+      font-size: 13.5px;
+    }
+    .story-box p { margin: 6px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 10px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      text-align: left;
+    }
+    th {
+      background: #eef4fc;
+      color: #1b2a4a;
+      font-weight: 700;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+    }
+    .diagram-wrap {
+      text-align: center;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .diagram-wrap img {
+      max-width: 92%;
+      max-height: 760px;
+      border: 1px solid #d8e2ef;
+      border-radius: 6px;
+    }
+    .print-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      background: #f8fafc;
+      page-break-inside: avoid;
+    }
+    .print-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      color: #1b2a4a;
+    }
+    .print-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+    }
+    .repo-box {
+      background: #eef4fc;
+      border: 1.5px solid #2b547e;
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #1b2a4a;
+      page-break-inside: avoid;
+    }
+    .repo-box a {
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>TRABALHO DE DESENVOLVIMENTO WEB BACK-END</h1>
+      <p>API REST – Baozi Store</p>
+    </div>
+    <div class="header-right">
+      <strong>UNINTER</strong><br />
+      Atividade Prática<br />
+      Profa. Luciane Kanashiro, Me.
+    </div>
+  </div>
+
+  <div class="meta-box">
+    <p><strong>Aluno:</strong> Kauan Lucas Fernandes de Lima &nbsp;|&nbsp; <strong>RU:</strong> 5200687</p>
+    <p><strong>Disciplina:</strong> Desenvolvimento Web Back-End</p>
+    <p><strong>Tecnologias:</strong> Java 27, Spring Boot 4.2.0, Spring Data JPA, Banco Relacional H2, JSON, Postman</p>
+    <p><strong>Arquitetura MVC:</strong> <code>com.baozistore.api.model</code>, <code>com.baozistore.api.repository</code>, <code>com.baozistore.api.controller</code></p>
+  </div>
+
+  <h2>1. Descrição da Situação Fictícia (Estudo de Caso)</h2>
+  <div class="story-box">
+    <p>
+      A <strong>Baozi Store</strong> é uma pequena loja que vende <strong>pão chinês</strong>.
+      Para melhorar a organização do negócio, foi criado um sistema simples para controlar clientes, produtos e pedidos.
+    </p>
+    <p>
+      Um cliente chamado <strong>Kauan5200687</strong> realizou seu cadastro no sistema.
+      O produto vendido pela loja chama-se <strong>Baozi Tradicional</strong> e é vendido por unidade (R$ 12,50), estando disponível em estoque.
+    </p>
+    <p>
+      Em um determinado momento, o cliente realizou um pedido de <strong>5</strong> unidades do produto.
+      O sistema registra o cliente, o produto comprado e a quantidade solicitada, facilitando o controle da loja.
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>2. Diagrama de Caso de Uso UML</h2>
+  <p style="font-size: 13px; margin: 4px 0 8px;">
+    O diagrama abaixo segue a notação UML padrão, representando o ator principal (<strong>Usuário da API</strong>)
+    e todos os casos de uso relacionados às operações CRUD das entidades <strong>Cliente</strong>, <strong>Produto</strong> e <strong>Pedido</strong>.
+  </p>
+  <div class="diagram-wrap">
+    <img src="diagrama-caso-de-uso.png" alt="Diagrama de Caso de Uso UML - API REST Baozi Store" style="max-height: 700px;" />
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>3. Especificação da API Desenvolvida</h2>
+
+  <h3>3.1 Entidades e Campos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Entidade (Tabela)</th>
+        <th>Campo</th>
+        <th>Tipo</th>
+        <th>Descrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="3"><strong>Cliente</strong><br/>(<code>clientes</code>)</td><td><code>id</code></td><td><code>Long</code></td><td>Chave primária gerada automaticamente</td></tr>
+      <tr><td><code>nome</code></td><td><code>String</code></td><td>Nome do cliente (obrigatório; ex.: <code>Kauan5200687</code>)</td></tr>
+      <tr><td><code>clienteDesde</code></td><td><code>LocalDate</code></td><td>Data de cadastro do cliente (padrão: data atual)</td></tr>
+      <tr><td rowspan="4"><strong>Produto</strong><br/>(<code>produtos</code>)</td><td><code>id</code></td><td><code>Long</code></td><td>Chave primária gerada automaticamente</td></tr>
+      <tr><td><code>nome</code></td><td><code>String</code></td><td>Nome do produto (obrigatório; ex.: <code>Baozi Tradicional</code>)</td></tr>
+      <tr><td><code>preco</code></td><td><code>BigDecimal</code></td><td>Preço unitário do produto (maior que zero)</td></tr>
+      <tr><td><code>estoque</code></td><td><code>Boolean</code></td><td>Disponibilidade em estoque (<code>true</code>/<code>false</code>)</td></tr>
+      <tr><td rowspan="4"><strong>Pedido</strong><br/>(<code>pedidos</code>)</td><td><code>id</code></td><td><code>Long</code></td><td>Chave primária gerada automaticamente</td></tr>
+      <tr><td><code>clienteId</code></td><td><code>Long</code></td><td>Chave estrangeira para <code>clientes(id)</code></td></tr>
+      <tr><td><code>produtoId</code></td><td><code>Long</code></td><td>Chave estrangeira para <code>produtos(id)</code></td></tr>
+      <tr><td><code>quantidade</code></td><td><code>Integer</code></td><td>Quantidade comprada (mínimo 1)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Endpoints Implementados</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Entidade</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Descrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="5"><strong>Cliente</strong></td><td><code>POST</code></td><td><code>/clientes</code></td><td>Cadastra um novo cliente (<code>201 Created</code>)</td></tr>
+      <tr><td><code>GET</code></td><td><code>/clientes</code></td><td>Lista todos os clientes (<code>200 OK</code>)</td></tr>
+      <tr><td><code>GET</code></td><td><code>/clientes/{id}</code></td><td>Consulta um cliente por ID (<code>200 OK</code> / <code>404</code>)</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/clientes/{id}</code></td><td>Atualiza os dados do cliente (<code>200 OK</code> / <code>404</code>)</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/clientes/{id}</code></td><td>Remove o cliente por ID (<code>204 No Content</code>)</td></tr>
+      <tr><td rowspan="5"><strong>Produto</strong></td><td><code>POST</code></td><td><code>/produtos</code></td><td>Cadastra um novo produto (<code>201 Created</code>)</td></tr>
+      <tr><td><code>GET</code></td><td><code>/produtos</code></td><td>Lista todos os produtos (<code>200 OK</code>)</td></tr>
+      <tr><td><code>GET</code></td><td><code>/produtos/{id}</code></td><td>Consulta um produto por ID (<code>200 OK</code> / <code>404</code>)</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/produtos/{id}</code></td><td>Atualiza os dados do produto (<code>200 OK</code> / <code>404</code>)</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/produtos/{id}</code></td><td>Remove o produto por ID (<code>204 No Content</code>)</td></tr>
+      <tr><td rowspan="5"><strong>Pedido</strong></td><td><code>POST</code></td><td><code>/pedidos</code></td><td>Registra um novo pedido (<code>201 Created</code>)</td></tr>
+      <tr><td><code>GET</code></td><td><code>/pedidos</code></td><td>Lista todos os pedidos (<code>200 OK</code>)</td></tr>
+      <tr><td><code>GET</code></td><td><code>/pedidos/{id}</code></td><td>Consulta um pedido por ID (<code>200 OK</code> / <code>404</code>)</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/pedidos/{id}</code></td><td>Atualiza os dados do pedido (<code>200 OK</code> / <code>404</code>)</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/pedidos/{id}</code></td><td>Remove o pedido por ID (<code>204 No Content</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>4. Prints do Postman</h2>
+
+  <div class="print-card">
+    <h3>4.1 POST – Criar Cliente (<code>POST http://localhost:8080/clientes</code>) — <code>201 Created</code></h3>
+    <img src="prints/01-post-cliente.png" alt="POST /clientes" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.2 POST – Criar Produto (<code>POST http://localhost:8080/produtos</code>) — <code>201 Created</code></h3>
+    <img src="prints/02-post-produto.png" alt="POST /produtos" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.3 POST – Criar Pedido (<code>POST http://localhost:8080/pedidos</code>) — <code>201 Created</code></h3>
+    <img src="prints/03-post-pedido.png" alt="POST /pedidos" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.4 GET Geral – Listar Clientes (<code>GET http://localhost:8080/clientes</code>) — <code>200 OK</code></h3>
+    <img src="prints/04-get-clientes.jpg" alt="GET /clientes" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.5 GET Geral – Listar Produtos (<code>GET http://localhost:8080/produtos</code>) — <code>200 OK</code></h3>
+    <img src="prints/05-get-produtos.jpg" alt="GET /produtos" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.6 GET Geral – Listar Pedidos (<code>GET http://localhost:8080/pedidos</code>) — <code>200 OK</code></h3>
+    <img src="prints/06-get-pedidos.png" alt="GET /pedidos" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.7 GET por ID – Consultar Cliente (<code>GET http://localhost:8080/clientes/1</code>) — <code>200 OK</code></h3>
+    <img src="prints/07-get-cliente-id.jpg" alt="GET /clientes/1" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.8 GET por ID – Consultar Produto (<code>GET http://localhost:8080/produtos/1</code>) — <code>200 OK</code></h3>
+    <img src="prints/08-get-produto-id.png" alt="GET /produtos/1" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.9 GET por ID – Consultar Pedido (<code>GET http://localhost:8080/pedidos/2</code>) — <code>200 OK</code></h3>
+    <img src="prints/09-get-pedido-id.png" alt="GET /pedidos/2" />
+  </div>
+
+  <div class="print-card">
+    <h3>4.10 DELETE – Apagar Pedido por ID (<code>DELETE http://localhost:8080/pedidos/2</code>) — <code>204 No Content</code></h3>
+    <img src="prints/10-delete-pedido.png" alt="DELETE /pedidos/2" />
+  </div>
+
+  <h2>5. Link do Repositório (Código-Fonte)</h2>
+  <div class="repo-box">
+    <strong>Repositório GitHub:</strong>
+    <a href="https://github.com/KauanLucasFL/api-baozi">https://github.com/KauanLucasFL/api-baozi</a>
+  </div>
+
+</body>
+</html>
